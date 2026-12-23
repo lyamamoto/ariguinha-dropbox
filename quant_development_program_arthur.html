@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Programa de formação quantitativa aplicada — Arthur Cruz Shinzato"><title>Quant Development Program — Arthur Cruz Shinzato</title><style>:root{--ink:#162838;--muted:#526878;--line:#d9e2e7;--soft:#f2f6f8;--accent:#1b628b;--blue:#3979ae;--green:#21805e;--gold:#b37a24;--purple:#7767ab;--slate:#65768c;--bg:#f7f9fb;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent)}button,input{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;background:#102b40;color:white;z-index:5;border-bottom:1px solid #345167}.top-inner{max-width:1400px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}.wordmark{font-size:12px;font-weight:800;letter-spacing:.13em;color:#e0f1fa;text-decoration:none}.top-actions{display:flex;gap:15px;align-items:center;font-size:12px}.top-actions a{color:#d5e3ed;text-decoration:none}.top-actions button{font-size:12px;border:1px solid #618096;color:white;background:transparent;border-radius:6px;padding:5px 10px}.shell{display:grid;grid-template-columns:245px minmax(0,940px);gap:36px;max-width:1280px;margin:auto;padding:28px 24px 70px;justify-content:center}aside{position:sticky;top:96px;height:calc(100vh - 120px);overflow:auto;padding-right:14px}.aside-title{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted);margin-bottom:12px}nav a{display:block;text-decoration:none;line-height:1.35;border-left:2px solid var(--line);padding:9px 10px;color:var(--muted);font-size:13px}nav a:hover,nav a:focus{border-color:var(--blue);background:#eaf1f7;color:var(--ink)}nav a.nav-1{font-weight:750;color:var(--ink)}nav a.nav-2{padding-left:22px;font-size:12px}main{min-width:0}.hero{background:linear-gradient(120deg,#102b40,#1c4c65);color:white;padding:clamp(30px,6vw,60px);border-radius:14px;overflow:hidden}.hero h1{margin:12px 0 18px;line-height:1.02;font-size:clamp(42px,7vw,76px);letter-spacing:-.055em;color:#fff;font-weight:780}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.14em;color:#b9e0f3}.hero-name{font-size:25px;font-weight:600;margin:0 0 18px}.hero-meta{display:flex;flex-wrap:wrap;gap:10px}.hero-meta span{border:1px solid #75a2b5;padding:4px 13px;border-radius:5px;font-size:12px}.hero>p:last-child{margin-bottom:0;color:#c8dce8;font-size:14px}article{padding:8px clamp(0px,2vw,12px)}article>h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.035em;margin:46px 0 20px;padding-bottom:12px;border-bottom:3px solid #254d68;line-height:1.25}article h2{font-size:clamp(21px,3.2vw,27px);margin:34px 0 14px;line-height:1.3;letter-spacing:-.025em}article h3{font-size:18px;margin:26px 0 6px;line-height:1.4}p{margin:9px 0 15px}h3+p{margin-top:6px}em{color:#445d73}strong{font-weight:720}li{margin-bottom:5px}ul,ol{padding-left:24px}hr{border:0;border-top:1px solid var(--line);margin:40px 0}blockquote{background:#eaf2f7;border-left:4px solid var(--blue);padding:18px 24px;margin:30px 0;font-size:19px}blockquote p{margin:0}table{width:100%;border-collapse:collapse;background:white;margin:15px 0 22px;font-size:14px;border:1px solid var(--line);overflow-wrap:anywhere}th{background:#e7eff5;text-align:left;font-weight:760}th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:nth-child(even){background:#f9fbfc}footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;font-size:12px;color:var(--muted)}.widget{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(13px,3vw,24px);margin:20px 0 23px;box-shadow:0 3px 12px #142d4010;overflow:hidden}.widget h4{font-size:17px;line-height:1.3;margin:0 0 12px}.widget .small,.small{font-size:13px;color:var(--muted);line-height:1.55}.widget .note{margin:13px 0 0;font-size:13px;color:var(--muted)}.widget svg{display:block;width:100%;height:auto;margin:0 auto;max-width:660px}.widget .key{display:flex;gap:10px 18px;flex-wrap:wrap;font-size:13px;margin:9px 0}.swatch{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}.ctrl{margin:13px 0}.ctrl-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:600}.value{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:750;color:var(--accent)}input[type=range]{display:block;width:100%;accent-color:var(--accent);margin:8px 0 3px;cursor:pointer}input[type=number]{border:1px solid #b9cbd6;border-radius:6px;width:100%;padding:9px 10px;background:#fff;color:var(--ink)}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 8px}.metric{background:var(--soft);border-radius:7px;padding:12px;min-width:0}.metric small{display:block;color:var(--muted);font-size:12px;line-height:1.4}.metric b{display:block;font-size:clamp(16px,3vw,26px);font-variant-numeric:tabular-nums;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}.positive{color:#17714f}.negative{color:#a22a38}.books{display:grid;grid-template-columns:1fr 1fr;gap:16px}.book-row{display:grid;grid-template-columns:1fr 1fr;gap:5px;position:relative;isolation:isolate;font:13px/1.4 ui-monospace,monospace;padding:7px 9px;margin-bottom:3px}.book-row span:last-child{text-align:right}.book-bg{position:absolute;inset:0 auto 0 0;z-index:-1;border-radius:3px;background:#dbeee4}.ask-row .book-bg{background:#f4dce0}.ask-row.filled .book-bg{background:#edb6bd}.book-title{font-weight:750;font-size:13px;margin-bottom:7px}.step{border:1px solid var(--line);border-left:5px solid var(--blue);padding:13px 15px;background:var(--soft);border-radius:6px;text-align:center}.step strong{display:block}.arrow{text-align:center;color:var(--muted);line-height:1.4;font-size:21px}.segment{display:flex;gap:5px;margin-bottom:10px;padding:4px;background:var(--soft);border-radius:8px}.segment button{flex:1;border:0;border-radius:6px;padding:9px;background:transparent;color:var(--muted);font-size:13px;font-weight:700}.segment button.active{background:white;color:var(--ink);box-shadow:0 1px 4px #102b4020}.gantt{font-size:12px;border:0}.gantt th,.gantt td{padding:7px 4px;text-align:center;vertical-align:middle}.gantt th:first-child,.gantt td:first-child{text-align:left;width:43%}.gantt td span{height:22px;width:100%;display:block;border-radius:3px;background:#e9eff3}.timeline-bar,.routine-bar{display:flex;gap:3px;margin:10px 0 15px}.timeline-bar span,.routine-bar span{display:flex;align-items:center;justify-content:center;min-width:0;height:35px;border-radius:4px;color:#fff;font-size:12px;font-weight:750}.timeline-bar span{flex:1}.detail-row{display:grid;grid-template-columns:12px minmax(0,1fr);gap:8px;margin:8px 0}.detail-row p{margin:0}.detail-row .swatch{margin-top:7px}.eval-grid{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:center}.score-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}.action{border:1px solid #b8ccd8;color:var(--accent);font-weight:700;background:white;padding:9px 12px;border-radius:7px;font-size:13px}.action:hover{background:var(--soft)}.progress-track{height:10px;background:#e5edf2;border-radius:7px;overflow:hidden;margin:12px 0 20px}.progress-fill{background:var(--green);height:100%;transition:width .2s}.check-group{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.check-group h4{margin-bottom:9px}.check-line{display:flex;align-items:flex-start;gap:10px;margin:8px 0;font-size:14px;cursor:pointer}.check-line input{margin:4px 0;accent-color:var(--green);width:17px;height:17px;flex-shrink:0}.check-line:has(input:checked){color:#4f6d60}.check-line:has(input:checked) span{text-decoration:line-through}.hint{font-size:12px;color:var(--muted)}
+@media(max-width:850px){.shell{display:block;padding:14px 14px 45px}aside{position:static;height:auto;background:white;border:1px solid var(--line);padding:12px;margin-bottom:14px;border-radius:9px}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav .nav-2{display:none}.top-inner{padding:10px 14px}.top-actions a{display:none}.gantt{font-size:10px}.gantt td,.gantt th{padding:5px 2px}.eval-grid{grid-template-columns:100px minmax(0,1fr)}th,td{padding:8px 6px}}
+@media(max-width:400px){.widget{padding:10px}.hero{padding:24px}.hero-name{font-size:20px}.books{gap:8px}.book-row{padding:6px 3px;font-size:11px}.top-actions button{font-size:10px}.wordmark{font-size:10px}.eval-grid{grid-template-columns:80px minmax(0,1fr)}}
+@media print{body{background:white;font-size:11pt}.top,aside,.action{display:none}.shell{display:block;max-width:none;padding:0}.hero{border-radius:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.widget{box-shadow:none;break-inside:avoid}article h1,article h2,article h3{break-after:avoid}table{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}input[type=range]{display:none}}
+</style></head>
+<body><header class="top"><div class="top-inner"><a class="wordmark" href="#top">QUANT / DEVELOPMENT</a><div class="top-actions"><button onclick="window.print()">Imprimir / PDF</button><a href="#top">Voltar ao topo ↑</a></div></div></header><div class="shell" id="top"><aside><div class="aside-title">CONTEÚDO</div><nav aria-label="Sumário"><a class="nav-1" href="#parte-i-filosofia-de-formação">Parte I — Filosofia de
+formação</a><a class="nav-1" href="#parte-ii-onboarding-comum-de-mercado-financeiro">Parte II —
+Onboarding comum de mercado financeiro</a><a class="nav-2" href="#semana-1-market-foundations">Semana 1 — Market Foundations</a><a class="nav-2" href="#semana-2-financial-instruments-derivatives">Semana 2 — Financial
+Instruments &amp; Derivatives</a><a class="nav-2" href="#semana-3-banking-treasury">Semana 3 — Banking &amp;
+Treasury</a><a class="nav-2" href="#semana-4-digital-assets-electronic-trading">Semana 4 — Digital
+Assets &amp; Electronic Trading</a><a class="nav-1" href="#parte-iii-metodologia-do-onboarding">Parte III — Metodologia do
+onboarding</a><a class="nav-1" href="#parte-iv-projetos-de-especialização">Parte IV — Projetos de
+especialização</a><a class="nav-1" href="#parte-v-desenvolvimento-e-acompanhamento">Parte V —
+Desenvolvimento e acompanhamento</a><a class="nav-1" href="#parte-vi-bibliografia-de-referência">Parte VI — Bibliografia de
+referência</a><a class="nav-1" href="#parte-vii-checklist-de-conclusão">Parte VII — Checklist de
+conclusão</a><a class="nav-2" href="#considerações-finais">Considerações finais</a></nav></aside><main><section class="hero"><p class="eyebrow">DIGITAL ASSETS &amp; ELECTRONIC TRADING</p><h1>Quant Development<br>Program</h1><p class="hero-name">Arthur Cruz Shinzato</p><div class="hero-meta"><span>7 meses</span><span>20 módulos</span><span>3 projetos</span></div><p>Programa de formação quantitativa aplicada</p></section><article><p>O programa é concebido como uma espécie de <em>mini graduate
+program</em> em finanças quantitativas aplicadas, com uma etapa inicial
+de formação comum e uma etapa posterior de especialização por meio de um
+projeto real do banco.</p>
+<p>A ideia é que o Arthur não seja simplesmente um desenvolvedor que
+trabalha no mercado financeiro, um matemático que desenvolve modelos ou
+um trader que sabe programar. O objetivo é desenvolver um profissional
+capaz de conectar essas três disciplinas de ponta a ponta.</p>
+<h1 id="parte-i-filosofia-de-formação">Parte I — Filosofia de
+formação</h1>
+<h2 id="o-perfil-do-quant-completo">1. O perfil do quant completo</h2>
+<div id="venn" class="widget">
+
+</div>
+<p><strong>Mercado financeiro — Por quê?</strong><br />
+Identificar oportunidades, compreender riscos e entender os mecanismos
+de geração de valor econômico.</p>
+<p><strong>Matemática e estatística — O quê e quanto?</strong><br />
+Formalizar problemas, construir modelos, testar hipóteses e otimizar
+decisões sob incerteza.</p>
+<p><strong>Engenharia de software — Como?</strong><br />
+Transformar modelos e decisões em sistemas robustos, automatizados,
+eficientes e escaláveis.</p>
+<p>As interseções de duas disciplinas ilustram especializações:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Interseção</th>
+<th>Especialização</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mercado financeiro + engenharia de software</td>
+<td>Electronic Trading</td>
+</tr>
+<tr class="even">
+<td>Mercado financeiro + matemática e estatística</td>
+<td>Quantitative Research</td>
+</tr>
+<tr class="odd">
+<td>Engenharia de software + matemática e estatística</td>
+<td>Scientific Computing</td>
+</tr>
+<tr class="even">
+<td>As três disciplinas</td>
+<td>Quant completo</td>
+</tr>
+</tbody>
+</table>
+<p>A competência mais valiosa está na interseção dos três conjuntos: a
+capacidade de partir de um problema econômico e chegar a uma solução
+quantitativa operacional.</p>
+<h2 id="estrutura-do-programa">2. Estrutura do programa</h2>
+<p>A proposta é dedicar as primeiras quatro semanas ao onboarding de
+mercado, independentemente do projeto escolhido. Não seria um curso
+puramente teórico: desde o primeiro dia, os conceitos seriam
+relacionados à operação real da tesouraria.</p>
+<div id="timeline" class="widget">
+
+</div>
+<p>A escolha definitiva do projeto poderia ocorrer ao final do primeiro
+mês. Assim, o Arthur teria repertório suficiente para entender as
+propostas e participar da decisão.</p>
+<hr />
+<h1 id="parte-ii-onboarding-comum-de-mercado-financeiro">Parte II —
+Onboarding comum de mercado financeiro</h1>
+<h2 id="ementa-financial-markets-digital-assets-foundations">3. Ementa:
+Financial Markets &amp; Digital Assets Foundations</h2>
+<p><strong>Duração:</strong> 4 semanas · <strong>Módulos:</strong> 20 ·
+<strong>Carga sugerida:</strong> 80h.</p>
+<p>A sequência didática parte dos fundamentos econômicos, passa pelo
+funcionamento dos mercados e dos instrumentos financeiros, chega à
+gestão de uma tesouraria bancária e termina na especialização em ativos
+digitais e execução eletrônica.</p>
+<div id="learningpath" class="widget">
+
+</div>
+<h2 id="semana-1-market-foundations">Semana 1 — Market Foundations</h2>
+<p><strong>Objetivo:</strong> construir a intuição econômica e
+compreender a estrutura dos mercados financeiros antes de estudar
+instrumentos mais complexos.</p>
+<h3 id="fundamentos-econômicos-e-formação-de-preços">01. Fundamentos
+econômicos e formação de preços</h3>
+<p>Escassez, oferta e demanda, preço de equilíbrio, elasticidade,
+expectativas, assimetria de informação, eficiência de mercado e
+descoberta de preços.</p>
+<p><em>Questão norteadora: por que o preço de um ativo sobe ou
+desce?</em></p>
+<div id="supply" class="widget">
+
+</div>
+<h3 id="moeda-juros-e-valor-do-dinheiro-no-tempo">02. Moeda, juros e
+valor do dinheiro no tempo</h3>
+<p>Funções da moeda, inflação, juros nominais e reais, capitalização,
+desconto, valor presente e futuro, custo de oportunidade, Selic, CDI e
+SOFR.</p>
+<p><em>Questão norteadora: por que receber R$ 100 hoje é diferente de
+receber R$ 100 daqui a um ano?</em></p>
+<h3 id="estrutura-do-sistema-financeiro">03. Estrutura do sistema
+financeiro</h3>
+<p>Bancos comerciais e de investimento, corretoras, gestoras, fundos,
+bolsas, câmaras de compensação, custodiantes, reguladores e provedores
+de liquidez. Mercados primário e secundário; bolsa e balcão (OTC).</p>
+<p><em>Questão norteadora: quais instituições participam de uma operação
+financeira e por quê?</em></p>
+<h3 id="microestrutura-de-mercado">04. Microestrutura de mercado</h3>
+<p>Order book, bid, ask, spread, mid-price, profundidade, liquidez,
+market orders, limit orders, prioridade preço-tempo, maker e taker,
+slippage e impacto de mercado.</p>
+<p><em>Questão norteadora: por que o último preço negociado não é
+necessariamente o preço pelo qual consigo negociar?</em></p>
+<h3 id="posições-risco-e-resultado-financeiro">05. Posições, risco e
+resultado financeiro</h3>
+<p>Long, short, posição líquida e bruta, exposição, notional,
+alavancagem, mark-to-market, P&amp;L realizado e não realizado,
+volatilidade, correlação, diversificação, hedge, especulação e
+arbitragem.</p>
+<p><em>Questão norteadora: como uma posição financeira gera lucro ou
+prejuízo?</em></p>
+<h3 id="laboratório-prático-entendendo-um-order-book">Laboratório
+prático — Entendendo um order book</h3>
+<div id="orderbook" class="widget">
+
+</div>
+<p><strong>Entregável da semana:</strong> implementar um simulador
+simples de execução contra um order book, calculando preço médio,
+spread, slippage e P&amp;L.</p>
+<hr />
+<h2 id="semana-2-financial-instruments-derivatives">Semana 2 — Financial
+Instruments &amp; Derivatives</h2>
+<p><strong>Objetivo:</strong> compreender os instrumentos negociados por
+uma tesouraria, seus mecanismos de precificação e as formas de
+transferência de risco.</p>
+<h3 id="classes-de-ativos-e-mercado-à-vista">06. Classes de ativos e
+mercado à vista</h3>
+<p>Renda fixa, renda variável, moedas, commodities e ativos digitais.
+Mercado spot, convenções de cotação, pares de moedas, liquidação física
+e financeira.</p>
+<p><em>Questão norteadora: o que efetivamente estou comprando quando
+negocio um ativo?</em></p>
+<h3 id="introdução-aos-derivativos">07. Introdução aos derivativos</h3>
+<p>Ativo subjacente, notional, vencimento, payoff, contratos a termo,
+futuros, swaps e opções. Derivativos como instrumentos de hedge,
+especulação e arbitragem.</p>
+<p><em>Questão norteadora: como posso assumir exposição a um ativo sem
+necessariamente comprá-lo?</em></p>
+<h3 id="contratos-futuros-e-a-termo">08. Contratos futuros e a
+termo</h3>
+<p>Preço futuro, basis, convergência no vencimento, estrutura a termo,
+contango, backwardation, rolagem de contratos e relações de não
+arbitragem.</p>
+<p><em>Questão norteadora: por que o preço futuro pode ser diferente do
+preço à vista?</em></p>
+<h3 id="carrego-e-custo-de-funding">09. Carrego e custo de funding</h3>
+<p>Cost of carry, custo de financiamento, remuneração de caixa, custo de
+aluguel, cash-and-carry, reverse cash-and-carry e retorno sobre capital
+empregado.</p>
+<p><em>Questão norteadora: uma posição sem exposição direcional pode
+gerar retorno financeiro?</em></p>
+<h3 id="margem-colateral-e-gestão-de-risco">10. Margem, colateral e
+gestão de risco</h3>
+<p>Margem inicial e de manutenção, variation margin, ajuste diário,
+haircut, margin call, liquidação compulsória, clearing, CCP, risco
+bilateral, cross margin e isolated margin.</p>
+<p><em>Questão norteadora: como uma posição alavancada pode ser
+liquidada mesmo que a tese de investimento esteja correta no longo
+prazo?</em></p>
+<h3 id="laboratório-prático-precificação-de-um-futuro">Laboratório
+prático — Precificação de um futuro</h3>
+<p>Para um ativo sem rendimentos, custos adicionais ou restrições
+relevantes à arbitragem, podemos utilizar o modelo simplificado de cost
+of carry (taxa continuamente composta):</p>
+<p><strong>F₀ = S₀ × exp(rT)</strong></p>
+<div id="futures" class="widget">
+
+</div>
+<p><strong>Entregável da semana:</strong> desenvolver um simulador de
+cash-and-carry que calcule retorno bruto, custo de funding, margem
+requerida e retorno sobre capital empregado.</p>
+<hr />
+<h2 id="semana-3-banking-treasury">Semana 3 — Banking &amp;
+Treasury</h2>
+<p><strong>Objetivo:</strong> entender como uma instituição financeira
+administra seu balanço, seus recursos e suas exposições. Essa semana é
+especialmente importante porque diferencia a formação de um quant
+bancário da formação de um quant que opera exclusivamente em um hedge
+fund ou prop trading firm.</p>
+<h3 id="balanço-patrimonial-de-uma-instituição-financeira">11. Balanço
+patrimonial de uma instituição financeira</h3>
+<p>Ativos, passivos, patrimônio líquido, depósitos, captações, carteira
+de crédito, títulos, caixa e derivativos. Diferença entre lucro, caixa,
+liquidez e capital.</p>
+<p><em>Questão norteadora: de onde vem o dinheiro que um banco utiliza
+em suas operações?</em></p>
+<h3 id="tesouraria-bancária-e-alm">12. Tesouraria bancária e ALM</h3>
+<p>Asset and Liability Management, descasamento de prazos e moedas,
+risco de taxa de juros, gestão de liquidez, funding estrutural, FTP
+(Funds Transfer Pricing), banking book e trading book.</p>
+<p><em>Questão norteadora: como o banco administra o descasamento entre
+seus ativos e passivos?</em></p>
+<h3 id="mesas-de-trading-e-market-making">13. Mesas de trading e market
+making</h3>
+<p>Market making, facilitação de fluxo de clientes, gestão de
+inventário, formação de spread, risco de mercado, hedge, limites
+operacionais e atribuição de P&amp;L.</p>
+<p><em>Questão norteadora: como uma mesa ganha dinheiro oferecendo
+liquidez aos clientes?</em></p>
+<h3 id="mercado-de-câmbio-e-pagamentos-internacionais">14. Mercado de
+câmbio e pagamentos internacionais</h3>
+<p>FX spot, forward, NDF, convenções cambiais, mercado interbancário,
+contas nostro/vostro, liquidação, conversão de moedas, pagamentos
+transfronteiriços e risco cambial.</p>
+<p><em>Questão norteadora: o que acontece financeiramente quando um
+cliente envia dinheiro ao exterior?</em></p>
+<h3 id="ciclo-de-vida-de-uma-operação-financeira">15. Ciclo de vida de
+uma operação financeira</h3>
+<p>Pre-trade, execução, booking, confirmação, clearing, settlement,
+custódia, reconciliação e contabilidade. Risco operacional, risco de
+contraparte, compliance, capital regulatório e controles.</p>
+<p><em>Questão norteadora: o que precisa acontecer depois que uma ordem
+é executada para que a operação esteja efetivamente concluída?</em></p>
+<h3 id="visão-funcional-de-uma-tesouraria-bancária">Visão funcional de
+uma tesouraria bancária</h3>
+<div id="treasury" class="widget">
+
+</div>
+<h3 id="laboratório-prático-market-making">Laboratório prático — Market
+making</h3>
+<div id="marketmaking" class="widget">
+
+</div>
+<p><strong>Entregável da semana:</strong> simular uma mesa de market
+making com fluxo de clientes, gestão de inventário, política de hedge e
+decomposição do P&amp;L.</p>
+<hr />
+<h2 id="semana-4-digital-assets-electronic-trading">Semana 4 — Digital
+Assets &amp; Electronic Trading</h2>
+<p><strong>Objetivo:</strong> aplicar os fundamentos anteriores ao
+mercado de ativos digitais e à arquitetura tecnológica de uma operação
+de trading institucional.</p>
+<h3 id="fundamentos-de-ativos-digitais">16. Fundamentos de ativos
+digitais</h3>
+<p>Bitcoin, Ethereum, blockchain, carteiras, chaves, custódia,
+transações, confirmações, finalização, taxas de rede, exchanges
+centralizadas e descentralizadas, mercados 24/7.</p>
+<p><em>Questão norteadora: quais características tornam os ativos
+digitais diferentes dos ativos financeiros tradicionais?</em></p>
+<h3 id="stablecoins-e-infraestrutura-de-pagamentos">17. Stablecoins e
+infraestrutura de pagamentos</h3>
+<p>Stablecoins lastreadas em moeda fiduciária, emissão e resgate,
+reservas, depeg, on-ramp, off-ramp, transferências on-chain, liquidez,
+reconciliação e perímetro regulatório.</p>
+<p><em>Questão norteadora: como uma stablecoin pode funcionar como
+instrumento de liquidação internacional?</em></p>
+<h3 id="contratos-perpétuos-e-funding-rate">18. Contratos perpétuos e
+funding rate</h3>
+<p>Perpetual swaps, index price, mark price, premium index, mecanismo de
+funding, periodicidade, diferenças entre venues, contratos lineares e
+inversos, margem e liquidação.</p>
+<p><em>Questão norteadora: como um derivativo sem vencimento permanece
+economicamente ancorado ao preço spot?</em></p>
+<h3 id="estratégias-quantitativas-em-cripto">19. Estratégias
+quantitativas em cripto</h3>
+<p>Spot/perp carry, perp/perp carry, basis trading, arbitragem
+cross-venue, neutralidade direcional, risco residual, retorno sobre
+margem, risco de liquidez, backtesting e custos de execução.</p>
+<p><em>Questão norteadora: como transformar uma ineficiência de mercado
+em uma estratégia economicamente explorável?</em></p>
+<h3 id="arquitetura-de-execução-eletrônica">20. Arquitetura de execução
+eletrônica</h3>
+<p>Market Data, OMS, EMS, SOR, RFQ/RFS, FIX, REST, WebSocket, ciclo de
+vida de ordens, TWAP, VWAP, latência, jitter, sincronização temporal,
+resiliência e Transaction Cost Analysis.</p>
+<p><em>Questão norteadora: como transformar uma decisão financeira em
+uma ordem executada de forma eficiente e segura?</em></p>
+<h3 id="laboratório-prático-funding-carry">Laboratório prático — Funding
+carry</h3>
+<div id="funding" class="widget">
+
+</div>
+<p><strong>Entregável da semana:</strong> construir um protótipo que
+consuma market data público de uma exchange, acompanhe spot e perpétuos,
+calcule basis e funding anualizado e simule o retorno de uma posição
+delta-neutral.</p>
+<hr />
+<h1 id="parte-iii-metodologia-do-onboarding">Parte III — Metodologia do
+onboarding</h1>
+<h2 id="rotina-diária-de-aprendizado">4. Rotina diária de
+aprendizado</h2>
+<p>Para evitar que o onboarding se transforme em quatro semanas de
+apresentações e absorção passiva de conteúdo, cada dia seria dividido em
+quatro atividades.</p>
+<div id="routine" class="widget">
+
+</div>
+<p>O restante do expediente poderia ser utilizado para conhecer as
+pessoas, os sistemas, a infraestrutura tecnológica, os processos
+internos e as rotinas da mesa.</p>
+<p>Também é importante incluir sessões de <em>shadowing</em> com
+profissionais de diferentes áreas. O mentor não precisa ministrar
+pessoalmente todo o conteúdo.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Interlocutor</th>
+<th>Conhecimento a adquirir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Trader de cripto</td>
+<td>Gestão de posições, hedge e P&amp;L</td>
+</tr>
+<tr class="even">
+<td>Trader de câmbio</td>
+<td>FX, funding e mercado interbancário</td>
+</tr>
+<tr class="odd">
+<td>Profissional de ALM</td>
+<td>Balanço, liquidez e custo de capital</td>
+</tr>
+<tr class="even">
+<td>Quant researcher</td>
+<td>Pesquisa, modelagem e backtesting</td>
+</tr>
+<tr class="odd">
+<td>Quant developer</td>
+<td>Arquitetura e execução eletrônica</td>
+</tr>
+<tr class="even">
+<td>Risco de mercado</td>
+<td>Limites, exposições e cenários</td>
+</tr>
+<tr class="odd">
+<td>Operações e custódia</td>
+<td>Liquidação e reconciliação</td>
+</tr>
+<tr class="even">
+<td>Digital Assets / Produto</td>
+<td>Stablecoins e jornadas de clientes</td>
+</tr>
+</tbody>
+</table>
+<p>Essa exposição transversal também ajudaria o Arthur a compreender o
+papel de cada área e a construir sua própria rede de relacionamentos
+dentro do banco.</p>
+<h2 id="avaliação-de-conclusão-do-onboarding">5. Avaliação de conclusão
+do onboarding</h2>
+<p>Em vez de uma prova tradicional, propõe-se um <strong>Financial
+Markets Case Study</strong>, integrando os conceitos das quatro
+semanas.</p>
+<h3 id="case-digital-assets-trading-desk">Case: Digital Assets Trading
+Desk</h3>
+<p><em>Cenário hipotético</em></p>
+<p>Uma tesouraria recebe uma demanda de um cliente para converter R$ 5
+milhões em stablecoins e transferi-las ao exterior.</p>
+<p>A mesa possui inventário parcial de stablecoins, acesso a múltiplas
+exchanges, caixa em dólares e capacidade de operar derivativos.</p>
+<p>O Arthur deverá explicar:</p>
+<ul>
+<li>Como formar o preço para o cliente.</li>
+<li>Como obter a liquidez necessária.</li>
+<li>Quais riscos financeiros são assumidos.</li>
+<li>Como realizar o hedge dessas exposições.</li>
+<li>Quais são os custos de execução e financiamento.</li>
+<li>Como otimizar a escolha das contrapartes.</li>
+<li>Como liquidar e reconciliar as operações.</li>
+<li>Como automatizar o processo.</li>
+<li>Como mensurar o resultado econômico da mesa.</li>
+</ul>
+<p>Não se espera que ele saiba implementar toda essa operação depois de
+um mês. Espera-se que consiga raciocinar sobre ela, identificar as
+variáveis relevantes e reconhecer aquilo que ainda não sabe.</p>
+<p>Esse case também serve como uma ponte natural para qualquer um dos
+três projetos.</p>
+<hr />
+<h1 id="parte-iv-projetos-de-especialização">Parte IV — Projetos de
+especialização</h1>
+<h2 id="posicionamento-original-dos-projetos">6. Posicionamento original
+dos projetos</h2>
+<div id="venn-original" class="widget">
+
+</div>
+<p>Posicionamento qualitativo dos projetos antes da reformulação dos
+escopos.</p>
+<ol type="1">
+<li><strong>Funding Rate Modeling:</strong> predominantemente mercado
+financeiro e matemática/estatística, com componente de engenharia.</li>
+<li><strong>Stablecoin On/Off-Ramp Automation:</strong>
+predominantemente mercado financeiro e engenharia de software, com menor
+profundidade quantitativa.</li>
+<li><strong>Distributed Execution Architecture:</strong>
+predominantemente engenharia de software, com componentes de mercado e
+métodos estatísticos.</li>
+</ol>
+<h2
+id="projeto-1-perpetual-funding-rate-modeling-trading-strategies">Projeto
+1 — Perpetual Funding Rate Modeling &amp; Trading Strategies</h2>
+<p><em>Quantitative Research &amp; Trading</em></p>
+<p><strong>Problema de negócio:</strong> identificar oportunidades de
+captura de funding em contratos perpétuos de ativos digitais, otimizando
+os momentos de entrada, manutenção e saída das posições.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimensão</th>
+<th>Competências desenvolvidas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mercado</td>
+<td>Derivativos, carry, basis, arbitragem, hedge e microestrutura</td>
+</tr>
+<tr class="even">
+<td>Matemática</td>
+<td>Séries temporais, inferência estatística, previsão, otimização e
+backtesting</td>
+</tr>
+<tr class="odd">
+<td>Software</td>
+<td>Data pipelines, signal engine, integração com execução e
+monitoramento</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Escopo proposto:</strong></p>
+<ul>
+<li>Investigar os determinantes do funding rate.</li>
+<li>Construir modelos de previsão e identificar regimes de mercado.</li>
+<li>Modelar o retorno líquido esperado das estratégias.</li>
+<li>Desenvolver sinais de entrada e saída.</li>
+<li>Validar os resultados fora da amostra, incorporando custos e
+riscos.</li>
+<li>Implementar um protótipo operacional integrado à infraestrutura de
+trading.</li>
+</ul>
+<p><strong>Indicadores de sucesso:</strong> capacidade preditiva fora da
+amostra, P&amp;L líquido, Sharpe ratio, drawdown, retorno sobre capital
+empregado e robustez entre ativos e venues.</p>
+<p><strong>Entregável final:</strong> uma estratégia quantitativa
+reproduzível, acompanhada de uma implementação funcional e de evidências
+que sustentem sua viabilidade ou inviabilidade econômica.</p>
+<p>O cuidado principal é não deixar que o projeto termine em um notebook
+de pesquisa. A engenharia necessária para operacionalizar a estratégia
+deve fazer parte da formação.</p>
+<hr />
+<h2
+id="projeto-2-stablecoin-liquidity-cross-border-payment-optimization">Projeto
+2 — Stablecoin Liquidity &amp; Cross-Border Payment Optimization</h2>
+<p><em>Digital Assets Structuring &amp; Treasury Engineering</em></p>
+<p><strong>Problema de negócio:</strong> automatizar e otimizar a
+conversão entre moedas fiduciárias e stablecoins para viabilizar
+pagamentos internacionais de maneira eficiente, segura e escalável.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimensão</th>
+<th>Competências desenvolvidas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mercado</td>
+<td>FX, pagamentos, tesouraria, liquidez, stablecoins e funding</td>
+</tr>
+<tr class="even">
+<td>Matemática</td>
+<td>Otimização, previsão de fluxos, gestão de inventário e modelagem de
+custos</td>
+</tr>
+<tr class="odd">
+<td>Software</td>
+<td>Integração de sistemas, orquestração, máquinas de estado e
+reconciliação</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Escopo proposto:</strong></p>
+<ul>
+<li>Mapear o ciclo financeiro e operacional do on-ramp e off-ramp.</li>
+<li>Modelar os custos associados às diferentes rotas de conversão.</li>
+<li>Desenvolver mecanismos de roteamento de liquidez.</li>
+<li>Estudar políticas ótimas de gestão de inventário e hedge.</li>
+<li>Automatizar etapas da execução e liquidação.</li>
+<li>Implementar mecanismos de controle, idempotência e
+reconciliação.</li>
+</ul>
+<p><strong>Indicadores de sucesso:</strong> custo total por operação,
+tempo de liquidação, capital imobilizado, utilização de inventário,
+percentual de operações automatizadas e falhas operacionais.</p>
+<p><strong>Entregável final:</strong> um protótipo de automatização do
+fluxo financeiro com uma camada quantitativa de otimização de liquidez e
+execução.</p>
+<p>O cuidado principal é não transformar o Arthur em um desenvolvedor de
+integrações. Ele deve compreender e desenvolver a inteligência
+financeira que determina como as operações serão realizadas.</p>
+<hr />
+<h2
+id="projeto-3-geographically-distributed-electronic-trading-architecture">Projeto
+3 — Geographically Distributed Electronic Trading Architecture</h2>
+<p><em>Quantitative Systems &amp; Low-Latency Engineering</em></p>
+<p><strong>Problema de negócio:</strong> otimizar a distribuição
+geográfica dos componentes de Market Data e Order Management, atualmente
+concentrados na infraestrutura on-premises da B3, buscando melhorar a
+qualidade de execução nas venues internacionais.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimensão</th>
+<th>Competências desenvolvidas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mercado</td>
+<td>Microestrutura, liquidez, adverse selection e execução</td>
+</tr>
+<tr class="even">
+<td>Matemática</td>
+<td>Estatística de latência, distribuições, análise experimental e
+otimização</td>
+</tr>
+<tr class="odd">
+<td>Software</td>
+<td>Sistemas distribuídos, redes, concorrência, observabilidade e
+resiliência</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Escopo proposto:</strong></p>
+<ul>
+<li>Mapear a topologia atual de comunicação com as venues.</li>
+<li>Instrumentar os componentes de Market Data e OMS.</li>
+<li>Decompor a latência end-to-end.</li>
+<li>Comparar diferentes regiões e alternativas de infraestrutura.</li>
+<li>Quantificar o impacto econômico da latência sobre a execução.</li>
+<li>Propor e validar uma arquitetura distribuída.</li>
+<li>Estudar mecanismos de failover, consistência e recuperação de
+estado.</li>
+</ul>
+<h3 id="visão-conceitual-da-transformação">Visão conceitual da
+transformação</h3>
+<div id="architecture" class="widget">
+
+</div>
+<p><strong>Indicadores de sucesso:</strong> RTT, latência tick-to-trade,
+p50/p95/p99/p99.9, jitter, slippage, fill ratio, adverse selection,
+disponibilidade e custo de infraestrutura.</p>
+<p><strong>Entregável final:</strong> uma arquitetura de execução
+distribuída validada experimentalmente, acompanhada de uma análise de
+custo-benefício econômico.</p>
+<p>O cuidado principal é não reduzir o projeto a uma migração de
+infraestrutura. A hipótese central deve ser a relação entre arquitetura
+computacional e eficiência financeira.</p>
+<hr />
+<h2 id="comparação-das-competências-desenvolvidas">7. Comparação das
+competências desenvolvidas</h2>
+<div id="radar" class="widget">
+
+</div>
+<h2 id="convergência-para-o-quant-completo">8. Convergência para o quant
+completo</h2>
+<div id="venn-convergence" class="widget">
+
+</div>
+<ul>
+<li><strong>Funding rate:</strong> reforçar engenharia de software —
+ingestão de dados em tempo real, motor de sinais, integração com a
+engine de execução, gerenciamento de posições, monitoramento e apuração
+de P&amp;L.</li>
+<li><strong>On/off-ramp:</strong> reforçar matemática e estatística —
+otimização de inventário de stablecoins, previsão de fluxos,
+dimensionamento de buffers de liquidez, otimização de hedge e roteamento
+ótimo entre provedores.</li>
+<li><strong>Execução distribuída:</strong> reforçar mercado e matemática
+— modelagem estatística das distribuições de latência, estudo de
+microestrutura, adverse selection, probabilidade de execução e
+mensuração do valor econômico da latência por estratégia, ativo e
+venue.</li>
+</ul>
+<p>A filosofia é que o projeto escolhido determine a especialização
+natural do Arthur, mas não limite sua formação às competências
+predominantes daquele projeto.</p>
+<hr />
+<h1 id="parte-v-desenvolvimento-e-acompanhamento">Parte V —
+Desenvolvimento e acompanhamento</h1>
+<h2 id="roadmap-dos-sete-meses">9. Roadmap dos sete meses</h2>
+<div id="gantt" class="widget">
+
+</div>
+<table>
+<thead>
+<tr class="header">
+<th>Marco</th>
+<th>Entregável</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Final do mês 1</td>
+<td>Case de mercado e escolha do projeto</td>
+</tr>
+<tr class="even">
+<td>Final do mês 2</td>
+<td>Project charter, hipóteses e metodologia</td>
+</tr>
+<tr class="odd">
+<td>Final do mês 3</td>
+<td>Dataset ou instrumentação e baseline</td>
+</tr>
+<tr class="even">
+<td>Final do mês 4</td>
+<td>Primeiros resultados quantitativos</td>
+</tr>
+<tr class="odd">
+<td>Final do mês 5</td>
+<td>Protótipo funcional</td>
+</tr>
+<tr class="even">
+<td>Final do mês 6</td>
+<td>Validação e análise econômica</td>
+</tr>
+<tr class="odd">
+<td>Final do mês 7</td>
+<td>Relatório técnico, demonstração e defesa</td>
+</tr>
+</tbody>
+</table>
+<h2 id="desenvolvimento-complementar">10. Desenvolvimento
+complementar</h2>
+<p>Durante os seis meses de projeto, manteria uma trilha transversal de
+aprendizado em matemática e engenharia, com aproximadamente duas a
+quatro horas semanais.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Matemática e estatística</th>
+<th>Engenharia de software</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Probabilidade e distribuições</td>
+<td>Arquitetura de sistemas</td>
+</tr>
+<tr class="even">
+<td>Inferência estatística</td>
+<td>Estruturas de dados e algoritmos</td>
+</tr>
+<tr class="odd">
+<td>Regressão e séries temporais</td>
+<td>Concorrência e assincronismo</td>
+</tr>
+<tr class="even">
+<td>Otimização matemática</td>
+<td>Sistemas distribuídos</td>
+</tr>
+<tr class="odd">
+<td>Monte Carlo</td>
+<td>Protocolos de comunicação</td>
+</tr>
+<tr class="even">
+<td>Desenho experimental</td>
+<td>Bancos de dados e streaming</td>
+</tr>
+<tr class="odd">
+<td>Machine learning</td>
+<td>Testes e observabilidade</td>
+</tr>
+<tr class="even">
+<td>Validação e controle de overfitting</td>
+<td>Performance e confiabilidade</td>
+</tr>
+</tbody>
+</table>
+<p>Não necessariamente como um curso sequencial. Os conteúdos seriam
+introduzidos conforme os problemas reais surgissem, seguindo uma
+metodologia de <em>just-in-time learning</em>.</p>
+<p>Isso tende a gerar uma retenção maior do que estudar toda a teoria
+matemática e computacional antes de ter um problema concreto para
+resolver.</p>
+<h2 id="modelo-de-avaliação-do-trainee">11. Modelo de avaliação do
+trainee</h2>
+<p>Mesmo peso para as três competências fundamentais, reservando uma
+parcela da avaliação para a capacidade de integrá-las e para a
+maturidade profissional.</p>
+<div id="evaluation" class="widget">
+
+</div>
+<p>A avaliação de maturidade profissional consideraria autonomia,
+comunicação, capacidade de formular perguntas, organização, senso
+crítico e responsabilidade sobre as entregas.</p>
+<p>Também se deve evitar penalizar um projeto de pesquisa por não
+encontrar uma estratégia lucrativa. Uma hipótese refutada com rigor pode
+representar um excelente resultado de formação quantitativa.</p>
+<hr />
+<h1 id="parte-vi-bibliografia-de-referência">Parte VI — Bibliografia de
+referência</h1>
+<h2 id="reading-list">12. Reading list</h2>
+<p>Não seria exigida a leitura integral desses livros durante o
+onboarding. Selecionar capítulos específicos e manter as obras como
+referências ao longo dos sete meses.</p>
+<ul>
+<li><strong>Options, Futures, and Other Derivatives — John C.
+Hull.</strong> Principal referência para derivativos, futuros, opções,
+swaps, margem, arbitragem e precificação. <em>Semana 2 · Leitura
+prioritária.</em></li>
+<li><strong>Trading and Exchanges — Larry Harris.</strong> Excelente
+referência para compreender como os mercados realmente funcionam,
+microestrutura, liquidez e comportamento dos participantes. <em>Semanas
+1 e 4 · Leitura prioritária.</em></li>
+<li><strong>The Principles of Banking — Moorad Choudhry.</strong>
+Balanço bancário, tesouraria, ALM, funding e gestão de liquidez.
+<em>Semana 3.</em></li>
+<li><strong>Algorithmic and High-Frequency Trading — Álvaro Cartea,
+Sebastian Jaimungal e José Penalva.</strong> Integração entre
+microestrutura, modelagem matemática, market making e execução ótima.
+<em>Durante o projeto.</em></li>
+<li><strong>Designing Data-Intensive Applications — Martin
+Kleppmann.</strong> Sistemas distribuídos, consistência, replicação,
+processamento de dados e confiabilidade. <em>Durante o
+projeto.</em></li>
+<li><strong>Quantitative Trading — Ernest P. Chan.</strong>
+Desenvolvimento de estratégias quantitativas, backtesting e transição
+entre pesquisa e operação. <em>Durante o projeto.</em></li>
+</ul>
+<p>Complementar a bibliografia com a documentação de produtos da B3 e
+CME, especificações de contratos perpétuos das exchanges utilizadas pela
+mesa, documentação dos emissores de stablecoins, materiais do Banco
+Central e especificações do protocolo FIX.</p>
+<hr />
+<h1 id="parte-vii-checklist-de-conclusão">Parte VII — Checklist de
+conclusão</h1>
+<h2 id="competências-esperadas-ao-final-do-programa">13. Competências
+esperadas ao final do programa</h2>
+<div id="checklist" class="widget">
+
+</div>
+<hr />
+<h2 id="considerações-finais">Considerações finais</h2>
+<p>Existe uma vantagem particular no ambiente em que o Arthur será
+recebido. A infraestrutura de execução, os pipelines de dados, o
+desenvolvimento do LP Crypto e a expansão das jornadas de stablecoins
+permitem que ele tenha contato com as três dimensões da formação em
+problemas reais, dentro de um mesmo ecossistema.</p>
+<p>Essa característica deve ser preservada mesmo após a escolha do
+projeto. Se ele escolher funding rate, por exemplo, continuaria exposto
+às discussões de pagamentos internacionais e de arquitetura de execução.
+O projeto é a especialização; a formação é mais abrangente.</p>
+<p>As quatro semanas de onboarding, as 80 horas de formação, os pesos de
+avaliação e os escopos reformulados são propostas de referência. Ainda
+precisam ser calibrados de acordo com a formação acadêmica do Arthur,
+seu conhecimento prévio, as exigências do programa do banco e as
+dependências internas de cada projeto.</p>
+<p>A mensagem central a transmitir ao Arthur no primeiro dia:</p>
+<blockquote>
+<p><strong>O objetivo do programa não é ensinar você a utilizar
+ferramentas quantitativas. É ensinar você a resolver problemas
+financeiros por meio da matemática e da tecnologia.</strong></p>
+</blockquote>
+</article><footer>Quant Development Program · Material de referência para formação e acompanhamento</footer></main></div><script>"use strict";
+const $=id=>document.getElementById(id);
+const B="#3979ae",G="#21805e",O="#b37a24",P="#7767ab",S="#65768c",I="#162838",M="#526878";
+const colors=[B,G,O];
+const names=["Funding rate","On/off-ramp","Execução distribuída"];
+const el=(tag,attrs={},body="")=>'<'+tag+' '+Object.entries(attrs).map(([k,v])=>k+'="'+String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"').join(' ')+'>'+body+'</'+tag+'>';
+const svg=(w,h,body,label)=>el("svg",{viewBox:'0 0 '+w+' '+h,role:"img","aria-label":label,xmlns:"http://www.w3.org/2000/svg"},body);
+const txt=(x,y,t,opts={})=>el("text",{x,y,fill:I,"font-size":12,"text-anchor":"middle",...opts},String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;"));
+const rect=(x,y,w,h,c,op=.12,rx=7)=>el("rect",{x,y,width:w,height:h,rx,fill:c,"fill-opacity":op,stroke:c});
+const line=(x1,y1,x2,y2,opts={})=>el("line",{x1,y1,x2,y2,stroke:S,"stroke-width":1.4,...opts});
+const path=(d,opts={})=>el("path",{d,stroke:S,"stroke-width":1.4,fill:"none",...opts});
+const circ=(cx,cy,r,c,opts={})=>el("circle",{cx,cy,r,fill:c,...opts});
+const fmt=(x,n=2)=>new Intl.NumberFormat("pt-BR",{minimumFractionDigits:n,maximumFractionDigits:n}).format(x);
+const usd=x=>"US$ "+fmt(x);
+const sign=x=>x>=0?"positive":"negative";
+const signed=x=>(x>=0?"+":"−")+usd(Math.abs(x));
+const note=t=>'<p class="note">'+t+'</p>';
+const key=(ns,cs)=>'<div class="key">'+ns.map((n,i)=>'<span><i class="swatch" style="background:'+cs[i]+'"></i>'+n+'</span>').join("")+'</div>';
+const metric=(l,v,klass="")=>'<div class="metric"><small>'+l+'</small><b class="'+klass+'">'+v+'</b></div>';
+const metrics=(...m)=>'<div class="metrics">'+m.join("")+'</div>';
+function range(id,label,min,max,step,val,unit="",digits=step<1?1:0){
+ return '<div class="ctrl"><div class="ctrl-top"><label for="'+id+'">'+label+'</label><output class="value" id="'+id+'-v" for="'+id+'">'+fmt(val,digits)+(unit?" "+unit:"")+'</output></div><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" data-unit="'+unit+'" data-digits="'+digits+'"></div>';
+}
+function num(id,label,val){return '<div class="ctrl"><label class="ctrl-top" for="'+id+'">'+label+'</label><input id="'+id+'" type="number" min="0" step="any" value="'+val+'"></div>'}
+function watch(ids,update){
+ ids.forEach(id=>$(id).addEventListener("input",update));update();
+}
+function val(id){return Number($(id).value)||0}
+function display(id){const n=$(id);if($(id+"-v"))$(id+"-v").textContent=fmt(val(id),Number(n.dataset.digits))+(n.dataset.unit?" "+n.dataset.unit:"")}
+function render(id,content){$(id).innerHTML=content}
+function vnode(x,y,n,c){return circ(x,y,13,c,{stroke:"white","stroke-width":1.8})+txt(x,y+4.6,n,{"font-size":13,fill:"white","font-weight":800})}
+function venn(mode){
+ let b=circ(180,112,106,B,{"fill-opacity":.18,stroke:B,"stroke-width":1.5})+
+ circ(114,224,106,G,{"fill-opacity":.18,stroke:G,"stroke-width":1.5})+
+ circ(246,224,106,O,{"fill-opacity":.18,stroke:O,"stroke-width":1.5});
+ b+=txt(180,51,"Mercado financeiro",{"font-size":14,"font-weight":700})+txt(180,67,"Finance & Trading",{"font-size":10,fill:M});
+ b+=txt(76,250,"Engenharia",{"font-size":13,"font-weight":700})+txt(76,266,"de software",{"font-size":13,"font-weight":700})+txt(76,282,"Computer Science",{"font-size":9.5,fill:M});
+ b+=txt(284,250,"Matemática",{"font-size":13,"font-weight":700})+txt(284,266,"e estatística",{"font-size":13,"font-weight":700})+txt(284,282,"Applied Mathematics",{"font-size":9.5,fill:M});
+ if(mode!=="convergence"){
+ b+=txt(105,130,"Electronic",{"font-size":10,fill:M})+txt(105,142,"Trading",{"font-size":10,fill:M})+txt(255,130,"Quantitative",{"font-size":10,fill:M})+txt(255,142,"Research",{"font-size":10,fill:M})+txt(180,267,"Scientific",{"font-size":10,fill:M})+txt(180,279,"Computing",{"font-size":10,fill:M});
+ }
+ if(mode==="base") b+=txt(180,181,"QUANT",{"font-size":13,"font-weight":800})+txt(180,197,"COMPLETO",{"font-size":13,"font-weight":800});
+ const orig=[[235,166],[125,166],[76,204]],end=[[197,177],[163,177],[180,207]];
+ if(mode==="original"){
+ b+=txt(180,186,"QUANT",{"font-size":10,"font-weight":800});
+ orig.forEach((p,i)=>{b+=vnode(p[0],p[1],i+1,colors[i])});
+ }else if(mode==="convergence"){
+ orig.forEach((p,i)=>{b+=circ(p[0],p[1],10,"none",{stroke:colors[i],"stroke-width":1.6,"stroke-dasharray":"3 2"})+line(p[0],p[1],end[i][0],end[i][1],{stroke:colors[i],"stroke-dasharray":"4 3","stroke-width":2})+vnode(end[i][0],end[i][1],i+1,colors[i])});
+ }
+ let title=mode==="base"?"Diagrama de competências":mode==="original"?"Posicionamento original dos projetos":"Convergência para o quant completo";
+ return '<h4>'+title+'</h4>'+svg(360,340,b,title)+(mode==="base"?"":key(names.map((n,i)=>(i+1)+". "+n),colors));
+}
+render("venn",venn("base")+note("Interseções conceituais das três competências fundamentais."));
+render("venn-original",venn("original")+note("Posicionamento qualitativo dos projetos antes da reformulação dos escopos."));
+render("venn-convergence",venn("convergence")+note("Círculos tracejados: natureza original dos projetos. Círculos preenchidos: direcionamento pretendido após a reformulação."));
+const phases=[["Mês 1","Onboarding e fundamentos de mercado",B],["Mês 2","Discovery, pesquisa e formulação do problema",P],["Meses 3–5","Modelagem, experimentação e desenvolvimento",G],["Mês 6","Validação, integração e operacionalização",O],["Mês 7","Mensuração de resultados, documentação e defesa final",S]];
+render("timeline",'<h4>Distribuição dos sete meses</h4><div class="timeline-bar">'+[B,P,G,G,G,O,S].map((c,i)=>'<span style="background:'+c+'">M'+(i+1)+'</span>').join("")+'</div>'+phases.map(([t,d,c])=>'<div class="detail-row"><i class="swatch" style="background:'+c+'"></i><p><strong>'+t+'</strong> — '+d+'</p></div>').join(""));
+const weeks=[["Market Foundations","Por que os mercados existem e como funcionam"],["Financial Instruments & Derivatives","Como negociar, precificar e transferir riscos"],["Banking & Treasury","Como uma instituição financeira administra capital e risco"],["Digital Assets & Electronic Trading","Como todos esses conceitos se materializam na operação cripto"]];
+render("learningpath",'<h4>Roteiro do onboarding</h4>'+weeks.map(([t,d],i)=>(i?'<div class="arrow">↓</div>':"")+'<div class="step"><strong>Semana '+(i+1)+' — '+t+'</strong><span class="small">'+d+'</span></div>').join(""));
+render("supply",'<h4>Oferta e demanda</h4><div id="supply-graph"></div>'+range("ds","Deslocamento da demanda",-20,20,1,10)+range("ss","Deslocamento da oferta",-20,20,1,0)+'<div id="supply-result"></div>'+note("Mercado simplificado com curvas lineares; um deslocamento positivo representa aumento da demanda ou da oferta."));
+watch(["ds","ss"],()=>{
+ const d=val("ds"),s=val("ss"),q=(55+d+s)/1.1,p=80+d-.6*q;
+ ["ds","ss"].forEach(display);
+ const X=q=>43+2.8*q,Y=p=>230-1.75*p;
+ let b=path("M43 15 V230 H340",{stroke:I});
+ [0,20,40,60,80,100].forEach(v=>{b+=line(43,Y(v),323,Y(v),{stroke:"#e1e8ed"})+txt(35,Y(v)+4,v,{"font-size":10,"text-anchor":"end",fill:M})+txt(X(v),246,v,{"font-size":10,fill:M})});
+ b+=txt(15,120,"Preço",{"font-size":11,transform:"rotate(-90 15 120)",fill:M})+txt(185,267,"Quantidade",{"font-size":11,fill:M});
+ b+=line(X(0),Y(80),X(100),Y(20),{stroke:B,"stroke-opacity":.4,"stroke-dasharray":"4 4"})+line(X(0),Y(25),X(100),Y(75),{stroke:G,"stroke-opacity":.4,"stroke-dasharray":"4 4"});
+ b+=line(X(0),Y(80+d),X(100),Y(20+d),{stroke:B,"stroke-width":2.8})+line(X(0),Y(25-s),X(100),Y(75-s),{stroke:G,"stroke-width":2.8});
+ b+=line(43,Y(p),X(q),Y(p),{"stroke-dasharray":"4 3"})+line(X(q),230,X(q),Y(p),{"stroke-dasharray":"4 3"})+circ(X(q),Y(p),5,O,{stroke:"white","stroke-width":2});
+ render("supply-graph",svg(360,275,b,"Curvas de oferta e demanda e ponto de equilíbrio")+key(["Demanda","Oferta","Equilíbrio"],[B,G,O]));
+ render("supply-result",metrics(metric("Preço de equilíbrio",fmt(p,2)),metric("Quantidade de equilíbrio",fmt(q,2))));
+});
+const asks=[[100.10,1.2],[100.20,2],[100.35,2.8],[100.50,4.5],[100.80,6]],bids=[[99.9,1.8],[99.8,2.4],[99.65,3.2],[99.50,4.8],[99.20,6.5]];
+render("orderbook",'<h4>Simulador de execução contra o order book</h4><p class="small">Mercado fictício — valores ilustrativos; preço em USD e quantidade disponível.</p><div id="order-levels"></div>'+range("qty","Quantidade da ordem de compra a mercado",.5,16,.1,3,"",1)+'<div id="order-results"></div>'+note("Altere o tamanho da ordem para observar como a profundidade disponível afeta o preço médio de execução."));
+watch(["qty"],()=>{
+ let q=val("qty"),left=q,cost=0;
+ display("qty");const fills=asks.map(([p,n])=>{const f=Math.min(n,Math.max(0,left));left-=f;cost+=p*f;return [p,n,f]});
+ const rows=(data,ask)=>data.map(([p,n,f])=>'<div class="book-row '+(ask?"ask-row ":"")+(f>0?"filled":"")+'"><div class="book-bg" style="width:'+n/6.5*100+'%"></div><span>'+fmt(p)+'</span><span>'+fmt(n,1)+(ask&&f>0?' · '+fmt(f,1):'')+'</span></div>').join("");
+ render("order-levels",'<div class="books"><div><div class="book-title" style="color:'+G+'">Compradores (bid)</div>'+rows(bids,false)+'</div><div><div class="book-title" style="color:#a22a38">Vendedores (ask)</div>'+rows(fills,true)+'</div></div><p class="hint">Ask destacado: quantidade disponível · quantidade executada.</p>');
+ const av=cost/(q-left);
+ render("order-results",metrics(metric("Preço médio de execução", "US$ "+fmt(av,4)),metric("Slippage sobre melhor ask",fmt((av/asks[0][0]-1)*10000)+" bps"),metric("Spread inicial","20 bps"),metric("Custo total",usd(cost))));
+});
+render("futures",'<h4>Simulador de cost of carry</h4>'+num("spot","Preço à vista do ativo (USD)",100000)+range("rate","Taxa de financiamento anual",0,20,.5,5,"%",1)+range("days","Prazo até o vencimento",1,365,1,90,"dias")+range("premium","Prêmio observado do futuro sobre o spot",-5,15,.25,3,"%",2)+'<div id="future-results"></div>'+note("Diferença teórica antes de taxas, margem, risco de contraparte e demais custos operacionais. Taxa continuamente composta e convenção de 365 dias."));
+watch(["spot","rate","days","premium"],()=>{
+ ["rate","days","premium"].forEach(display);const s=Math.max(0,val("spot")),fair=s*Math.exp(val("rate")/100*val("days")/365),market=s*(1+val("premium")/100),diff=market-fair;
+ render("future-results",metrics(metric("Preço futuro teórico",usd(fair)),metric("Preço futuro observado",usd(market)),metric("Diferença entre observado e teórico",signed(diff),sign(diff))));
+});
+function cardBox(x,y,w,h,c,title,subs=[]){
+ let b=rect(x,y,w,h,c)+txt(x+w/2,y+20,title,{"font-size":12,"font-weight":750});
+ subs.forEach((s,i)=>b+=txt(x+w/2,y+36+i*13,s,{"font-size":10,fill:M}));
+ return b;
+}
+let tr=cardBox(101,8,158,46,B,"Balanço do banco",["Ativos · Passivos · Capital"])+path("M180 54 V74 H89 V90 M180 74 H271 V90")+
+cardBox(9,90,160,64,B,"ALM & Funding",["Liquidez estrutural","Gestão do balanço"])+cardBox(191,90,160,64,G,"Trading & Markets",["Fluxo e inventário","Precificação e hedge"])+line(169,122,191,122,{"stroke-dasharray":"3 2"})+
+path("M89 154 V175 H180 M271 154 V175 H180 V189")+cardBox(36,189,288,51,P,"Quantitative & Electronic Trading",["Modelos · Dados · Precificação · Execução"])+path("M180 240 V258 H60 V272 M180 258 V272 M180 258 H300 V272");
+[[6,"Mercados","Bolsa / OTC"],[126,"Clientes","Fluxo financeiro"],[246,"Contrapartes","Bancos / Venues"]].forEach(([x,t,s])=>tr+=cardBox(x,272,108,48,S,t,[s]));
+render("treasury",'<h4>Visão funcional de uma tesouraria bancária</h4>'+svg(360,330,tr,"Balanço, ALM, trading, quantitative electronic trading e interfaces externas")+note("Representação funcional simplificada, não necessariamente correspondente ao organograma formal do banco."));
+render("marketmaking",'<h4>Simulação de uma mesa provedora de liquidez</h4>'+range("bid","Bid da mesa",99,100,.05,99.9,"",2)+range("ask","Ask da mesa",100,101,.05,100.1,"",2)+range("buy","Quantidade comprada de clientes",0,200,10,100)+range("sell","Quantidade vendida a clientes",0,200,10,80)+range("mark","Preço de mercado no fechamento",95,105,.1,99.5,"",2)+'<div id="mm-results"></div>'+note("Modelo didático sem taxas, funding ou hedge. Observe como o risco de inventário pode consumir o spread capturado pela mesa."));
+watch(["bid","ask","buy","sell","mark"],()=>{
+ ["bid","ask","buy","sell","mark"].forEach(display);let b=val("bid"),a=val("ask"),buy=val("buy"),sell=val("sell"),m=val("mark"),inv=buy-sell,spread=Math.min(buy,sell)*(a-b),pnl=inv>=0?inv*(m-b):-inv*(a-m);
+ render("mm-results",metrics(metric("Inventário líquido",(inv>0?"+":"")+inv),metric("Resultado do spread casado",usd(spread)),metric("P&L do inventário",signed(pnl),sign(pnl)),metric("P&L total",signed(pnl+spread),sign(pnl+spread))));
+});
+let fd=cardBox(8,10,142,53,G,"Long Spot",["Compra do ativo"])+cardBox(210,10,142,53,B,"Short Perp",["Venda do derivativo"])+path("M79 63 V80 H180 M281 63 V80 H180 V95")+cardBox(74,95,212,48,S,"Exposição delta ≈ 0",["Captura do funding líquido"]);
+render("funding",'<h4>Simulador de funding carry</h4>'+svg(360,150,fd,"Compra do spot e venda do perp, exposição delta aproximadamente neutra")+num("notional","Notional de cada perna (USD)",100000)+range("funding-rate","Funding por intervalo de 8h",-3,5,.1,1,"bps",1)+range("financing","Custo de financiamento do spot (a.a.)",0,20,.5,5,"%",1)+range("holding","Tempo de carregamento",1,90,1,30,"dias")+range("fees","Custo total de entrada e saída das pernas",0,50,1,15,"bps")+'<div class="hint">Custos de execução expressos em bps sobre o notional de referência.</div><div id="funding-results"></div>'+note("Hipóteses: funding constante, três pagamentos diários, contratos lineares, notional constante e ausência de variação da basis entre entrada e saída. Não considera custo adicional de margem nem risco de liquidação."));
+watch(["notional","funding-rate","financing","holding","fees"],()=>{
+ ["funding-rate","financing","holding","fees"].forEach(display);
+ const n=Math.max(0,val("notional")),f=n*val("funding-rate")/10000*3*val("holding"),fin=-n*val("financing")/100*val("holding")/365,fee=-n*val("fees")/10000,total=f+fin+fee;
+ render("funding-results",metrics(metric("Funding recebido/pago",signed(f),sign(f)),metric("Custo de financiamento",signed(fin),sign(fin)),metric("Custos de execução",signed(fee),sign(fee)),metric("Resultado líquido estimado",signed(total),sign(total))));
+});
+const day=[["Formação conceitual","1h","Aula, discussão e apresentação dos fundamentos.",25,B],["Estudo independente","1h","Literatura, documentação técnica e pesquisa.",25,P],["Hands-on","1h30","Exercícios, programação, simulações e observação de mercado.",37.5,G],["Discussão com o mentor","30min","Dúvidas, validação do entendimento e conexão com o negócio.",12.5,O]];
+render("routine",'<h4>Distribuição sugerida de 4 horas diárias de formação</h4><div class="routine-bar">'+day.map(([t,h,d,v,c])=>'<span style="flex:'+v+';background:'+c+'">'+fmt(v,v%1?1:0)+'%</span>').join("")+'</div>'+day.map(([t,h,d,v,c])=>'<div class="detail-row"><i class="swatch" style="background:'+c+'"></i><div><strong>'+t+' · '+h+'</strong><p class="small">'+d+'</p></div></div>').join(""));
+let cur=rect(65,9,230,68,B)+txt(180,28,"On-premises B3 · São Paulo",{"font-size":12,"font-weight":750})+rect(80,37,92,28,B,.19,4)+rect(188,37,92,28,B,.19,4)+txt(126,55,"OMS",{"font-size":11})+txt(234,55,"Market Data",{"font-size":11});
+[60,180,300].forEach((x,i)=>{cur+=line(180,77,x,148,{stroke:O,"stroke-dasharray":"5 3"})+cardBox(x-49,148,98,36,S,"Venue "+["A","B","C"][i])});
+cur+=rect(103,99,154,25,O,.15,4)+txt(180,115,"Conexões de longa distância",{"font-size":10});
+let fut=cardBox(65,8,230,48,B,"Control Plane",["Estratégias · Risco · Orquestração"])+path("M180 56 V75 H60 V93 M180 75 V93 M180 75 H300 V93",{"stroke-dasharray":"4 3"});
+[60,180,300].forEach((x,i)=>{
+ fut+=rect(x-52,93,104,76,G)+txt(x,111,"Região "+["A","B","C"][i],{"font-weight":750})+txt(x,124,"Execution Plane",{"font-size":10})+rect(x-42,132,84,27,G,.19,4)+txt(x,149,"OMS + MD",{"font-size":10})+line(x,169,x,192,{stroke:G,"stroke-width":2})+cardBox(x-49,192,98,35,S,"Venue "+["A","B","C"][i]);
+});
+render("architecture",'<h4>Arquitetura atual — simplificada</h4>'+svg(360,194,cur,"OMS e Market Data na B3 conectados a três venues")+'<hr style="margin:20px 0"><h4>Possível arquitetura futura</h4>'+svg(360,235,fut,"Control Plane e Execution Planes distribuídos por região")+note("Topologia hipotética. A localização das regiões e a distribuição dos componentes devem ser determinadas experimentalmente, considerando também onde as decisões de trading são tomadas."));
+const original=[[9,7,10],[10,9,5],[6,10,4]],enhanced=[[9,9,10],[10,9,8],[8,10,8]];
+render("radar",'<h4>Intensidade das competências por projeto</h4><div class="segment" role="group" aria-label="Escopo"><button id="scope-original" class="active" aria-pressed="true">Escopo original</button><button id="scope-enhanced" aria-pressed="false">Escopo reformulado</button></div><div id="radar-plot"></div>'+key(names,colors)+'<div id="radar-table"></div>'+note("Notas qualitativas preliminares de intensidade das competências (0–10), não da qualidade dos projetos."));
+function drawRadar(mode){
+ const data=mode==="original"?original:enhanced,center=[180,145],R=106,pts=(v)=>[[180,145-R*v[0]/10],[180-R*.866*v[1]/10,145+R*.5*v[1]/10],[180+R*.866*v[2]/10,145+R*.5*v[2]/10]];
+ const poly=(p,c,opts={})=>el("polygon",{points:p.map(a=>a.join(",")).join(" "),stroke:c,fill:"none",...opts});
+ let b="";
+ [2,4,6,8,10].forEach(r=>{b+=poly(pts([r,r,r]),"#d3dfe6")+txt(186,145-R*r/10+3,r,{"font-size":9,fill:M,"text-anchor":"start"})});
+ pts([10,10,10]).forEach(([x,y])=>b+=line(center[0],center[1],x,y,{stroke:"#b7c9d5"}));
+ data.forEach((v,i)=>{b+=poly(pts(v),colors[i],{fill:colors[i],"fill-opacity":.09,"stroke-width":2.5,"stroke-linejoin":"round"});pts(v).forEach(([x,y])=>b+=circ(x,y,3.6,colors[i]))});
+ b+=txt(180,17,"Mercado financeiro",{"font-weight":750})+txt(61,219,"Engenharia",{"font-weight":750})+txt(61,234,"de software",{"font-weight":750})+txt(299,219,"Matemática",{"font-weight":750})+txt(299,234,"e estatística",{"font-weight":750});
+ render("radar-plot",svg(360,245,b,"Radar de competências no escopo "+(mode==="original"?"original":"reformulado")));
+ render("radar-table",'<table><thead><tr><th>Projeto</th><th>Mercado</th><th>Software</th><th>Mat/Est</th></tr></thead><tbody>'+data.map((x,i)=>'<tr><td><i class="swatch" style="background:'+colors[i]+'"></i>'+names[i]+'</td>'+x.map(v=>'<td style="text-align:center">'+v+'</td>').join("")+'</tr>').join("")+'</tbody></table>');
+ ["original","enhanced"].forEach(k=>{$("scope-"+k).classList.toggle("active",k===mode);$("scope-"+k).setAttribute("aria-pressed",String(k===mode))});
+}
+$("scope-original").addEventListener("click",()=>drawRadar("original"));
+$("scope-enhanced").addEventListener("click",()=>drawRadar("enhanced"));drawRadar("original");
+const gantt=[["Market onboarding",1,1,B],["Literature review",2,2,P],["Problem formulation",2,2,P],["Data & instrumentation",2,3,P],["Quantitative modeling",3,5,O],["Software development",3,6,G],["Experimental validation",4,6,B],["Operational integration",5,6,G],["Economic assessment",6,7,O],["Documentation & defense",7,7,S]];
+render("gantt",'<h4>Roadmap de referência</h4><table class="gantt"><thead><tr><th>Workstream</th>'+Array.from({length:7},(_,i)=>'<th>M'+(i+1)+'</th>').join("")+'</tr></thead><tbody>'+gantt.map(([n,s,e,c])=>'<tr><td>'+n+'</td>'+Array.from({length:7},(_,i)=>'<td><span title="'+(i+1>=s&&i+1<=e?"Ativo":"Não previsto")+'" style="'+(i+1>=s&&i+1<=e?"background:"+c:"")+'"></span></td>').join("")+'</tr>').join("")+'</tbody></table>'+note("Cronograma aplicável aos três projetos, sujeito às dependências e ao escopo definitivo."));
+const criteria=[["Mercado financeiro",25,B],["Engenharia de software",25,G],["Matemática e estatística",25,O],["Integração e impacto",15,P],["Maturidade profissional",10,S]];
+let acc=0;let donut=criteria.map(([n,w,c])=>{const r=el("circle",{cx:60,cy:60,r:44,fill:"none",stroke:c,"stroke-width":17,pathLength:100,"stroke-dasharray":(w-1)+" "+(101-w),"stroke-dashoffset":-acc,transform:"rotate(-90 60 60)"});acc+=w;return r}).join("")+txt(60,60,"100%",{"font-size":21,"font-weight":750})+txt(60,74,"Avaliação",{"font-size":10,fill:M});
+const storeState=(k,v)=>{try{localStorage.setItem("quant-arthur-"+k,JSON.stringify(v))}catch(e){}};
+const readState=(k,f)=>{try{return JSON.parse(localStorage.getItem("quant-arthur-"+k))??f}catch(e){return f}};
+const gradeIds=criteria.map((_,i)=>"grade-"+i);
+const grades=readState("grades",[0,0,0,0,0]);
+render("evaluation",'<h4>Distribuição dos pesos</h4><div class="eval-grid">'+svg(120,120,donut,"Distribuição percentual dos pesos")+ '<div>'+criteria.map(([n,w,c])=>'<div class="detail-row"><i class="swatch" style="background:'+c+'"></i><p class="small"><strong>'+n+'</strong> · '+w+'%</p></div>').join("")+'</div></div><hr style="margin:20px 0"><h4>Scorecard de acompanhamento</h4><p class="small">Modelo interativo para avaliações periódicas. Notas de 0 a 10.</p>'+criteria.map(([n,w],i)=>range(gradeIds[i],n+" ("+w+"%)",0,10,.5,Number(grades[i])||0,"",1)).join("")+'<div class="score-actions"><div><div class="small">Score consolidado</div><strong style="font-size:30px" id="score">0,00 / 10</strong></div><button class="action" id="copy-eval">Copiar avaliação</button></div><div id="copy-msg" aria-live="polite" class="hint"></div>');
+function score(){
+ gradeIds.forEach(display);const values=gradeIds.map(val);storeState("grades",values);const score=values.reduce((s,v,i)=>s+v*criteria[i][1]/100,0);$("score").textContent=fmt(score)+" / 10";return score
+}
+watch(gradeIds,score);
+$("copy-eval").addEventListener("click",async()=>{
+ const report=criteria.map(([n,w],i)=>n+": "+fmt(val(gradeIds[i]),1)+"/10").join("\n")+"\nScore consolidado: "+fmt(score())+"/10";
+ try{await navigator.clipboard.writeText(report);$("copy-msg").textContent="Avaliação copiada."}catch(e){const t=document.createElement("textarea");t.value=report;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();if(ok){$("copy-msg").textContent="Avaliação copiada."}else{$("copy-msg").textContent="Cópia automática indisponível. Selecione o texto: "+report}}
+});
+const groups=[["Mercado financeiro",["Compreender a formação de preços e a microestrutura de mercado","Entender instrumentos financeiros e derivativos","Calcular carry, funding, margem e P&L","Compreender o funcionamento de uma tesouraria bancária","Identificar oportunidades e riscos econômicos"]],["Matemática e estatística",["Traduzir problemas econômicos em problemas quantitativos","Formular hipóteses verificáveis","Construir modelos e experimentos reproduzíveis","Validar resultados e reconhecer vieses","Quantificar riscos, custos e benefícios"]],["Engenharia de software",["Desenhar uma arquitetura adequada ao problema","Desenvolver soluções funcionais e testáveis","Integrar dados e sistemas financeiros","Instrumentar e monitorar aplicações","Considerar resiliência e segurança operacional"]],["Integração das competências",["Conduzir um projeto do discovery à validação","Demonstrar o valor econômico da solução","Comunicar resultados a traders, quants e engenheiros","Defender decisões técnicas e metodológicas","Documentar uma solução que possa ser mantida pelo time"]]];
+const completed=readState("checklist",[]);
+render("checklist",'<h4>Competências validadas</h4><div class="score-actions"><strong style="font-size:30px" id="count">0 / 20</strong><strong id="percent">0%</strong></div><div class="progress-track"><div id="progress" class="progress-fill" style="width:0%"></div></div>'+groups.map(([n,items],i)=>'<section class="check-group"><h4>'+n+'</h4>'+items.map((item,j)=>'<label class="check-line"><input type="checkbox" id="check-'+(i*5+j)+'" '+(completed.includes(i*5+j)?"checked":"")+'><span>'+item+'</span></label>').join("")+'</section>').join("")+note("Acompanhe a validação das 20 competências. O progresso e as notas do scorecard são mantidos localmente quando o navegador permite armazenamento."));
+function check(){
+ const c=Array.from({length:20},(_,i)=>i).filter(i=>$("check-"+i).checked);storeState("checklist",c);$("count").textContent=c.length+" / 20";$("percent").textContent=c.length*5+"%";$("progress").style.width=(c.length*5)+"%";
+}
+Array.from({length:20},(_,i)=>$("check-"+i)).forEach(e=>e.addEventListener("change",check));check();
+</script></body></html>
